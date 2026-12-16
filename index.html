@@ -33,8 +33,8 @@ p.sub{opacity:.85;font-size:15px}
 .smoke{opacity:0}
 .out .smoke{animation:sm 1.6s forwards}
 @keyframes sm{0%{opacity:.8;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px)}}
-.cat{width:min(260px,62vw);filter:drop-shadow(0 8px 16px rgba(0,0,0,.45));animation:bounce 2s ease-in-out infinite}
-@keyframes bounce{50%{transform:translateY(-12px) rotate(-2deg)}}
+.cat{width:min(260px,62vw);transform:translateX(14px);filter:drop-shadow(0 8px 16px rgba(0,0,0,.45));animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateX(14px)}50%{transform:translate(14px,-12px) rotate(-2deg)}}
 .gift{position:relative;width:min(250px,62vw);aspect-ratio:3/4;border-radius:18px;background:#2a1a3f;
   border:3px solid #ff7eb6;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;
   animation:float 3s ease-in-out infinite;cursor:pointer}
