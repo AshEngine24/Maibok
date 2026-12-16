@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สุขสันต์วันเกิด 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Mali',cursive;color:#fff;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 0%,#6a2fa8 0%,#3a1668 45%,#120a1f 100%);}
+.stars{position:fixed;inset:0;pointer-events:none}
+.stars i{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;opacity:.6;animation:tw 3s infinite}
+@keyframes tw{50%{opacity:.1}}
+.scene{z-index:1;position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:18px;padding:24px;text-align:center;opacity:0;pointer-events:none;transition:opacity .6s,transform .6s;transform:translateY(14px)}
+.scene.on{opacity:1;pointer-events:auto;transform:none}
+h1{font-size:clamp(28px,6vw,44px);text-shadow:0 3px 0 #ff4fa3,0 6px 12px rgba(0,0,0,.3)}
+h2{font-size:clamp(20px,4vw,28px);text-shadow:0 2px 8px rgba(0,0,0,.3)}
+p.sub{opacity:.85;font-size:15px}
+.count{font-size:80px;font-weight:700;color:#ff7eb6;text-shadow:0 4px 0 #1c1626;animation:pop .6s}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.btn{font-family:inherit;font-size:18px;font-weight:600;color:#6b3a73;background:#fff;border:3px solid #f7a8d0;
+  border-radius:999px;padding:10px 28px;cursor:pointer;box-shadow:0 5px 0 #e68fbd,0 10px 20px rgba(0,0,0,.25);transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #e68fbd}
+.cake{width:min(260px,60vw);cursor:pointer;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .3s infinite alternate;transition:opacity .4s}
+@keyframes fl{to{transform:scale(1.12,.92) rotate(3deg)}}
+.out .flame{opacity:0;animation:none}
+.smoke{opacity:0}
+.out .smoke{animation:sm 1.6s forwards}
+@keyframes sm{0%{opacity:.8;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px)}}
+.cat{width:min(260px,62vw);filter:drop-shadow(0 8px 16px rgba(0,0,0,.45));animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(-12px) rotate(-2deg)}}
+.gift{position:relative;width:min(250px,62vw);aspect-ratio:3/4;border-radius:18px;background:#2a1a3f;
+  border:3px solid #ff7eb6;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;
+  animation:float 3s ease-in-out infinite;cursor:pointer}
+.gift:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:34px;margin-left:-17px;background:#ff7eb6}
+.gift:after{content:"";position:absolute;top:50%;left:0;right:0;height:34px;margin-top:-17px;background:#ff7eb6}
+.gift b{position:relative;z-index:2;background:#1c1626;color:#fff;border:2px solid #ff7eb6;border-radius:999px;padding:6px 20px;font-size:18px}
+.letter{width:min(340px,86vw);max-height:68vh;overflow:auto;background:#fffaf5;color:#6b4a5a;border-radius:18px;padding:26px 24px;
+  border:2px dashed #f2b3d1;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:left;line-height:1.9;animation:pop .6s}
+.letter h3{text-align:center;margin-bottom:10px;font-size:22px;color:#d8508a}
+.letter p{margin-bottom:10px;font-size:16px}
+.confetti{position:fixed;top:-20px;font-size:22px;pointer-events:none;animation:fall linear forwards;z-index:0}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.heart{position:absolute;left:50%;bottom:60%;font-size:18px;pointer-events:none;animation:rise 2.4s ease-out forwards;opacity:0}
+@keyframes rise{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-170px) scale(1.1)}}
+.caret:after{content:"|";animation:tw .6s infinite;margin-left:2px}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+
+<!-- 1 countdown -->
+<section class="scene on" id="sStart"><h1>มีของขวัญให้ 🎁💜</h1><button class="btn" id="start">แตะเพื่อเริ่ม 💜</button></section>
+<audio id="song" src="song.mp3" preload="auto" loop></audio>
+<section class="scene" id="s0"><h1>ขอพรสิ…</h1><div class="count" id="count">3</div></section>
+
+<!-- 2 cake -->
+<section class="scene" id="s1">
+  <h1>ขอพรสิ…</h1>
+  <h2>เป่าเทียนเลย 🎂</h2><p class="sub">ลองเป่าเทียนดูสิ</p>
+  <button class="btn" id="blow">แตะที่เทียน 🕯️</button>
+  <svg class="cake" id="cake" viewBox="0 0 200 240">
+    <g class="smoke"><circle cx="100" cy="40" r="6" fill="#fff" opacity=".6"/><circle cx="106" cy="26" r="8" fill="#fff" opacity=".4"/></g>
+    <g class="flame"><path d="M100 44c10 12 12 22 0 32-12-10-10-20 0-32z" fill="#ff9d3b"/><path d="M100 56c5 7 5 12 0 17-5-5-5-10 0-17z" fill="#ffe27a"/></g>
+    <rect x="95" y="68" width="10" height="46" rx="3" fill="#fff"/>
+    <path d="M95 76l10 6M95 90l10 6M95 104l10 6" stroke="#7fd6d6" stroke-width="4"/>
+    <ellipse cx="100" cy="205" rx="92" ry="14" fill="#fff" opacity=".4"/>
+    <defs><clipPath id="c1"><rect x="20" y="160" width="160" height="46" rx="14"/></clipPath><clipPath id="c2"><rect x="45" y="118" width="110" height="46" rx="14"/></clipPath></defs>
+    <rect x="20" y="160" width="160" height="46" rx="14" fill="#ffd9e8"/>
+    <path clip-path="url(#c1)" d="M20 160v8q20 20 40 0t40 0 40 0 40 0v-8z" fill="#ff8fc0"/>
+    <rect x="45" y="118" width="110" height="46" rx="14" fill="#fff0e0"/>
+    <path clip-path="url(#c2)" d="M45 118v8q18 20 36 0t36 0 38 0v-8z" fill="#ff8fc0"/>
+    <circle cx="70" cy="114" r="7" fill="#e0304f"/><circle cx="130" cy="114" r="7" fill="#e0304f"/>
+    <circle cx="100" cy="116" r="5" fill="#fff"/>
+  </svg>
+</section>
+
+<!-- 3 cat + gift teaser -->
+<section class="scene" id="s2">
+  <h2 id="catText">เค้ามีของมาฝากด้วยนะ… 💌</h2>
+  <div id="catBox" style="position:relative"></div>
+</section>
+
+<!-- 4 gift -->
+<section class="scene" id="s3">
+  <h2>ข้อความเล็ก ๆ ถึงเธอ 💜</h2>
+  <style>.wh{display:inline-block;width:1.4em;height:1em;vertical-align:-.18em}</style>
+  <div class="gift" id="gift"><b>เปิดดูสิ <svg class="wh" viewBox="0 0 44 26"><path d="M13 14C7 9 2 10 1 13c3 1 5 2 5 2-3 0-5 2-4 4 3 0 6-1 8-2-2 2-2 4-1 5 3-1 5-3 6-6zM31 14c6-5 11-4 12-1-3 1-5 2-5 2 3 0 5 2 4 4-3 0-6-1-8-2 2 2 2 4 1 5-3-1-5-3-6-6z" fill="#fff"/><path d="M22 23s-9-5.5-9-11.5C13 8 15.8 6 18.5 6c1.8 0 3.5 1 3.5 2.5C22 7 23.7 6 25.5 6 28.2 6 31 8 31 11.5 31 17.5 22 23 22 23z" fill="#ff7eb6"/></svg></b></div>
+  <button class="btn" id="open">เปิดเลย</button>
+</section>
+
+<!-- 5 letter -->
+<section class="scene" id="s4">
+  <div class="letter">
+    <h3>สุขสันต์วันเกิด 🎂</h3>
+    <p>ขอให้ปีนี้และปีต่อๆไป มีแต่เรื่องดี ๆ เข้ามาหาเสมอ</p>
+    <p>ขอให้ทุกวัน มีเรื่องให้ยิ้มได้เสมอ</p>
+    <p>ขอให้ทุกความฝันค่อย ๆ เป็นจริง</p>
+    <p>และเค้าหวังว่าเราจะได้อยู่ข้าง ๆ ในวันเกิดของเธออีกหลายปีนะอ้วน 💜</p>
+  </div>
+  <button class="btn" id="done">ต่อไป ✨</button>
+</section>
+
+<!-- 6 final -->
+<section class="scene" id="s5">
+  <h1 id="finalTitle" data-text="สุขสันต์วันเกิด 🎂✨"></h1><h2 id="finalSub" style="opacity:0;transition:opacity 1s">วันนี้เป็นวันของเธอนะ</h2>
+  <div id="catBox2" style="position:relative"></div>
+  <button class="btn" id="again">อ่านข้อความอีกครั้ง 🖤</button>
+</section>
+
+<template id="catTpl"><img class="cat" src="kuromi.png" alt="Kuromi"></template>
+
+<script>
+const $=id=>document.getElementById(id);
+// stars
+for(let i=0;i<60;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';$('stars').appendChild(s)}
+$('catBox').innerHTML=$('catBox2').innerHTML=$('catTpl').innerHTML;
+let cur=null;
+function show(n){document.querySelectorAll('.scene').forEach(e=>e.classList.remove('on'));$('s'+n).classList.add('on')}
+function confetti(n=50){const em=['💜','🖤','💀','🎀','✨'];for(let i=0;i<n;i++){const c=document.createElement('div');c.className='confetti';c.textContent=em[i%em.length];
+  c.style.left=Math.random()*100+'vw';c.style.animationDuration=2+Math.random()*3+'s';c.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),6000)}}
+// countdown
+$('start').onclick=()=>{
+  document.querySelectorAll('.scene').forEach(e=>e.classList.remove('on'));$('s0').classList.add('on');
+  let n=3;const t=setInterval(()=>{n--;if(n>0){const c=$('count');c.textContent=n;c.style.animation='none';c.offsetWidth;c.style.animation=''}else{clearInterval(t);show(1);$('song').play().catch(()=>{})}},1000);
+};
+// blow
+let blown=false;
+function blow(){if(blown)return;blown=true;$('s1').classList.add('out');confetti(30);
+  setTimeout(catScene,1600);}
+function typeInto(el,text,speed,done){const seg=Array.from(new Intl.Segmenter('th',{granularity:'grapheme'}).segment(text),x=>x.segment);
+  el.textContent='';el.classList.add('caret');let i=0;const t=setInterval(()=>{el.textContent+=seg[i++];if(i>=seg.length){clearInterval(t);el.classList.remove('caret');done&&done()}},speed);return t}
+function hearts(box){return setInterval(()=>{const e=document.createElement('div');e.className='heart';e.textContent=['💜','💖','🖤','💗'][Math.floor(Math.random()*4)];
+  e.style.setProperty('--dx',(Math.random()*120-60)+'px');e.style.marginLeft=(Math.random()*100-50)+'px';box.appendChild(e);setTimeout(()=>e.remove(),2500)},300)}
+function catScene(){show(2);const el=$('catText');const hT=hearts($('catBox'));
+  typeInto(el,'สุขสันต์วันเกิด นะอ้วน🎂',140,()=>setTimeout(()=>typeInto(el,'เค้ามีของมาฝากด้วยนะ… 💌',90,()=>setTimeout(()=>{clearInterval(hT);show(3)},1800)),1500));}
+$('blow').onclick=$('cake').onclick=blow;
+const openCard=()=>{show(4)};
+$('open').onclick=$('gift').onclick=openCard;
+let heartT=null,typeT=null;
+function finale(){
+  show(5);confetti(60);
+  const h=$('finalTitle'),sub=$('finalSub');sub.style.opacity=0;h.textContent='';h.classList.add('caret');
+  const seg=Array.from(new Intl.Segmenter('th',{granularity:'grapheme'}).segment(h.dataset.text),x=>x.segment);
+  let i=0;clearInterval(typeT);
+  typeT=setInterval(()=>{h.textContent+=seg[i++];if(i>=seg.length){clearInterval(typeT);h.classList.remove('caret');sub.style.opacity=1}},130);
+  clearInterval(heartT);
+  heartT=setInterval(()=>{const e=document.createElement('div');e.className='heart';e.textContent=['💜','💖','🖤','💗'][Math.floor(Math.random()*4)];
+    e.style.setProperty('--dx',(Math.random()*120-60)+'px');e.style.marginLeft=(Math.random()*100-50)+'px';$('catBox2').appendChild(e);setTimeout(()=>e.remove(),2500)},350);
+}
+$('done').onclick=finale;
+$('again').onclick=()=>{clearInterval(heartT);show(4)};
+</script>
+</body>
+</html>
